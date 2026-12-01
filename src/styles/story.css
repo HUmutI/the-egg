@@ -500,3 +500,77 @@
     padding-top: 6px;
   }
 }
+
+/* ── ASK THE EGG · the app's agent in a pop-up, bottom right (src/ask.ts) ── */
+
+.ask {
+  position: fixed;
+  right: var(--gut);
+  bottom: calc(18px + var(--safe-b));
+  z-index: 80;
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+  pointer-events: none;
+}
+.ask > * {
+  pointer-events: auto;
+}
+.ask__fab {
+  box-shadow: 4px 5px 0 var(--ink);
+}
+.ask__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 2 * var(--gut)));
+  height: min(620px, calc(100dvh - 120px));
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--butter);
+  box-shadow: 6px 8px 0 var(--ink);
+}
+.ask__panel[hidden] {
+  display: none;
+}
+.ask__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 16px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--cream);
+}
+.ask__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 500;
+}
+.ask__close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+}
+.ask__frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--butter);
+}
+/* phones: above the Apply dock, and the box takes the screen above the button */
+@media (max-width: 700px) {
+  .ask {
+    bottom: calc(76px + var(--safe-b));
+  }
+  .ask__panel {
+    height: calc(100dvh - 160px - var(--safe-b));
+  }
+}

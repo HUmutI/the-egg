@@ -1,6 +1,7 @@
 import { initHero } from './hero'
 import { initLiveBadge } from './badge'
 import { initDock } from './dock'
+import { initAsk } from './ask'
 import { initNextSunday } from './next'
 import { initShare } from './share'
 import { installInkDefs } from './riso'
@@ -23,6 +24,7 @@ initShare()
 initHero()
 initLiveBadge()
 initDock()
+initAsk()
 
 // Wait for fonts so what the scroll layer measures is right, but never block for long.
 const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))])
