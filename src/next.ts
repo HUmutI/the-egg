@@ -10,6 +10,8 @@ type NextEvent = {
   applicationsOpen?: boolean
   /** This Sunday's Luma page, when the app's admin has set one. */
   applyUrl?: string | null
+  /** This Sunday's sponsor, when it has one. */
+  sponsor?: { name: string; url: string } | null
 }
 
 /** Where the next Sunday stands: on today, taking applications, or not yet. */
@@ -96,6 +98,21 @@ async function fillNextSunday(heroNext: HTMLElement | null) {
 
   // hero: the date line over the facts
   if (fill(heroNext, state, vars)) heroNext!.dataset.state = state
+
+  // hero facts: where this Sunday is (it moves), and who's backing it if anyone
+  const place = document.getElementById('heroPlace')
+  if (place && event.location?.trim()) place.textContent = event.location.trim()
+  const sponsor = document.getElementById('heroSponsor')
+  const backer = event.sponsor
+  if (sponsor && backer?.name && /^https:\/\//i.test(backer.url ?? '')) {
+    const a = document.createElement('a')
+    a.href = backer.url
+    a.target = '_blank'
+    a.rel = 'noopener'
+    a.textContent = backer.name
+    sponsor.replaceChildren('sponsored by ', a)
+    sponsor.hidden = false
+  }
 
   // join: the ticket
   const ticket = document.getElementById('ticket')

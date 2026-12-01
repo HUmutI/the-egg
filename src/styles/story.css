@@ -574,3 +574,17 @@
     height: calc(100dvh - 160px - var(--safe-b));
   }
 }
+
+/* the Sunday's sponsor among the hero facts (src/next.ts fills it) */
+.hero__facts .hero__sponsor[hidden] {
+  display: none;
+}
+.hero__facts .hero__sponsor a {
+  /* the brand as it writes itself, not in the facts' capitals */
+  text-transform: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--yolk);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
