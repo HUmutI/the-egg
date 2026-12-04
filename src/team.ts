@@ -274,8 +274,8 @@ function terminal(shell: string) {
     </g>`
 }
 
-/** Cansu: philosophy, and dressed for it: a laurel wreath, a beard to stroke, a toga with a key
- *  border. Thought about it, one bubble at a time; concluded. */
+/** Cansu: philosophy, and dressed for it: a laurel wreath over long auburn hair, a toga with a
+ *  key border. Thought about it, one bubble at a time; concluded. */
 function philosopher(shell: string) {
   // the wreath: leaves along a band over the crown, in pairs, tips towards the front
   const [x0, y0, cx, cy, x1, y1] = [28, 74, 100, 16, 172, 74]
@@ -295,10 +295,14 @@ function philosopher(shell: string) {
     }
   }
   const band = `M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`
-  // the beard: curls from cheek to cheek, down to a point
-  const beard =
-    'M66 150C58 162 62 176 70 182C66 194 76 206 86 206C88 218 100 226 108 216C120 220 130 208 128 198C140 194 144 178 136 168C142 160 138 150 132 148C122 158 112 160 100 160C88 160 76 158 66 150Z'
-  const curls = 'M76 172q6 4 12 0M90 186q6 4 12 0M108 180q6 4 12 0M96 200q5 4 10 0M118 166q5 4 10 0M82 160q5 3 10 0'
+  // her hair: parted under the wreath, and two long waves of it down past the shoulders
+  const AUBURN = '#b8532f'
+  const fringe = 'M30 78C40 40 70 12 100 12C130 12 160 40 170 78C150 88 126 94 100 94C74 94 50 88 30 78Z'
+  const lock = (x: number) => {
+    const m = (v: number) => (x < 100 ? v : 200 - v)
+    return `M${m(40)} 84C${m(22)} 104 ${m(14)} 134 ${m(22)} 164C${m(28)} 182 ${m(22)} 198 ${m(12)} 214C${m(36)} 208 ${m(50)} 186 ${m(46)} 156C${m(44)} 134 ${m(46)} 110 ${m(56)} 92Z`
+  }
+  const waves = 'M28 110q-8 16 -2 34M172 110q8 16 2 34M30 170q-4 14 -10 26M170 170q4 14 10 26'
   // the toga: over one shoulder, a key border along its edge
   const edge = 'M-10 200L210 152'
   let key = ''
@@ -317,11 +321,13 @@ function philosopher(shell: string) {
       ${rule(edge, 2.2, I)}
       <path d="${shell}" fill="none" stroke="${I}" stroke-width="3.6"/>
     </g>
-    <g class="fx-beard"><g class="fx__bit">
-      <path d="${beard}" fill="#efe9e1" stroke="${I}" stroke-width="2.4" stroke-linejoin="round"/>
-      ${rule(curls, 1.6, I, 'opacity=".55"')}
+    <g class="fx-hair"><g class="fx__bit">
+      <path d="${lock(40)}" fill="${AUBURN}" stroke="${I}" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="${lock(160)}" fill="${AUBURN}" stroke="${I}" stroke-width="2.4" stroke-linejoin="round"/>
+      ${rule(waves, 1.6, P.cream, 'opacity=".5"')}
     </g></g>
-    ${pen('M88 152q6 -5 12 -1q6 -4 12 1', 2.4)}
+    <path d="${fringe}" fill="${AUBURN}" stroke="${I}" stroke-width="2.2" stroke-linejoin="round"/>
+    ${rule('M100 16v76', 1.6, I, 'opacity=".45"')}
     ${rule(band, 2.4, P.mintDeep)}
     ${leaves.join('')}
     ${thought()}`
