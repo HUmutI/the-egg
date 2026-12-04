@@ -2615,10 +2615,10 @@ html:not(.js) .rule__fix,
   clip-path: inset(0 0 100% 0);
   animation: mateXray 6s linear infinite;
 }
-/* (the compass turns on the centre of its arc, the centre mark at 100, 70 in the drawing) */
+/* (the compass turns on the centre of its arc, the lens's centre mark at 100, 229 in the drawing) */
 .mate .fx-arc .fx__bit {
   transform-box: view-box;
-  transform-origin: 100px 70px;
+  transform-origin: 100px 229px;
 }
 .mate .fx-ray .fx__bit {
   animation: mateRay 0.9s linear infinite;
@@ -2805,6 +2805,18 @@ html:not(.js) .rule__fix,
   0% { opacity: 0; scale: 0.6; }
   7%, 78% { opacity: 1; scale: 1; }
   88%, 100% { opacity: 0; scale: 1; }
+}
+/* (and his camera's flash goes off, once a sweep) */
+.mate .fx-flash .fx__bit {
+  opacity: 0;
+  transform-origin: 50% 50%;
+  animation: mateFlash 7.2s -4.2s linear infinite;
+}
+@keyframes mateFlash {
+  0%, 46% { opacity: 0; scale: 0.4; }
+  48% { opacity: 1; scale: 1.15; }
+  52% { opacity: 1; scale: 1; }
+  58%, 100% { opacity: 0; scale: 0.6; }
 }
 @keyframes mateBlue {
   0% { clip-path: inset(0 100% 0 0); opacity: 1; }

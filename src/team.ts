@@ -23,7 +23,7 @@ const SHELL = '#e7b896'
 type Eyes = 'dots' | 'happy' | 'closed' | 'wink' | 'side'
 type Mouth = 'smile' | 'grin' | 'smirk' | 'small' | 'flat'
 
-interface Mate {
+export interface Mate {
   seed: number
   fill: string
   /** (cy: where its middle is, so that every egg's foot is on the floor, y ≈ 268) */
@@ -345,9 +345,36 @@ function thought() {
     <text class="fx__bit" style="--k:4.5" x="176" y="24" text-anchor="middle" ${HAND} font-size="38" fill="${T}">ergo ovum.</text></g>`
 }
 
-/** Vahip: an industrial designer. The egg, toleranced: a sweep turns the shell into its CAD
- *  wireframe, sections and meridians on blueprint, while the compass checks the radius. */
+/** Vahip: an industrial designer, curly-haired, a camera round his neck. The egg, toleranced: a
+ *  sweep turns the shell into its CAD wireframe, sections and meridians on blueprint, while the
+ *  compass checks the lens's radius; the flash goes off now and then. */
 function drafted(shell: string) {
+  // the curls: a crown of small ones, three rows deep, each a ring with a lighter twist in it
+  const HAIR = '#2b1d2c'
+  const CURLS: [number, number, number][] = [
+    [34, 78, 7], [40, 62, 8], [50, 47, 8.5], [62, 35, 9], [76, 25, 9.5], [92, 19, 10], [108, 18, 10], [124, 22, 9.5], [138, 31, 9], [150, 43, 8.5], [159, 58, 8], [165, 74, 7],
+    [48, 68, 7], [58, 54, 7.5], [70, 42, 8], [84, 33, 8.5], [100, 29, 8.5], [116, 31, 8.5], [131, 38, 8], [144, 49, 7.5], [154, 63, 7],
+    [66, 58, 6.5], [80, 48, 7], [96, 42, 7], [112, 43, 7], [127, 51, 6.5], [141, 62, 6],
+  ]
+  const curls = CURLS.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')
+  const twists = CURLS.map(([x, y, r]) => `M${x - r * 0.5} ${y + r * 0.1}a${r * 0.5} ${r * 0.5} 0 1 1 ${r * 0.5} ${r * 0.5}`).join('')
+  // the camera, on its strap, held at his chest
+  const strap = 'M56 156C64 192 80 204 100 204C120 204 136 192 144 156'
+  const camera = `
+    <rect x="62" y="200" width="76" height="50" rx="7" fill="${P.lavDeep}" transform="translate(4 3)" opacity=".5"/>
+    <rect x="62" y="200" width="76" height="50" rx="7" fill="${I}"/>
+    <rect x="62" y="209" width="76" height="15" fill="#b6bac4"/>
+    <rect x="78" y="193" width="22" height="9" rx="2.5" fill="${I}"/>
+    <rect x="116" y="194" width="11" height="7" rx="2" fill="${T}"/>
+    <circle cx="100" cy="229" r="16.5" fill="${P.cream}" stroke="${I}" stroke-width="2.2"/>
+    <circle cx="100" cy="229" r="11" fill="${P.sky}" stroke="${I}" stroke-width="1.6"/>
+    <circle cx="100" cy="229" r="5" fill="${I}"/>
+    <circle cx="95.5" cy="224.5" r="2.2" fill="${P.cream}"/>
+    <rect x="122" y="231" width="9" height="9" rx="2" fill="${P.cream}" opacity=".9"/>
+    <g class="fx-flash"><g class="fx__bit">
+      <path d="M121 176l3.5 13l13 3.5l-13 3.5l-3.5 13l-3.5 -13l-13 -3.5l13 -3.5z" fill="${P.yolk}" stroke="${I}" stroke-width="1.6" stroke-linejoin="round"/>
+      ${rule('M121 168v-8M141 172l6 -6M101 172l-6 -6', 1.8, P.yolk)}
+    </g></g>`
   const grid = Array.from({ length: 21 }, (_, k) => `M${-10 + k * 12} 0V290M-20 ${4 + k * 14}H220`).join('')
   const sections = [44, 80, 116, 152, 188, 224, 254]
     .map((y) => {
@@ -369,18 +396,23 @@ function drafted(shell: string) {
       </g></g>
     </g>
     <g class="fx-trace"><g class="fx__bit">${rule('M-10 10V280', 2, P.lavDeep, 'opacity=".9"')}</g></g>
-    ${rule('M94 70h12M100 64v12', 1.4, T)}
-    <g class="fx-arc"><path class="fx__bit" d="M62 58A40 40 0 0 1 138 58" fill="none" stroke="${T}" stroke-width="1.6" stroke-dasharray="6 5"/></g>
-    ${rule('M100 70L72 42L24 -2H-30', 1.4, T)}
-    <path d="M72 42l-10 -2l5 -6z" fill="${T}"/>
-    <text x="-30" y="-10" ${MONO} font-size="24" fill="${T}">R 40</text>
+    <g fill="${HAIR}" stroke="${I}" stroke-width="1.4">${curls}</g>
+    ${rule(twists, 1.5, P.cream, 'opacity=".42"')}
+    ${rule(strap, 5.2, I)}
+    ${rule(strap, 2.6, P.peachDeep)}
+    ${camera}
+    ${rule('M93 229h14M100 222v14', 1.4, T)}
+    <g class="fx-arc"><path class="fx__bit" d="M72 229A28 28 0 0 1 128 229" fill="none" stroke="${T}" stroke-width="1.6" stroke-dasharray="6 5"/></g>
+    ${rule('M100 229L58 246L20 262H-30', 1.4, T)}
+    <path d="M58 246l-5 -9l7.5 2.5z" fill="${T}"/>
+    <text x="-30" y="254" ${MONO} font-size="24" fill="${T}">R 40</text>
     <g class="fx-dim">${rule('M192 26H244M192 268H244M232 34V260', 1.4, T, 'class="fx__bit" pathLength="1"')}</g>
     <path d="M232 26l-4 10h8zM232 268l-4 -10h8z" fill="${T}"/>
     <text x="0" y="0" transform="translate(224 148) rotate(-90)" text-anchor="middle" ${MONO} font-size="20" fill="${T}">242 ±0.5</text>`
 }
 
 /** In the order of the cells: Umut, Mehmet, Mert Ç., Mert K., Cansu, Vahip. */
-const MATES: Mate[] = [
+export const MATES: Mate[] = [
   { seed: 81, fill: P.sky, shape: { w: 0.9, h: 1.02, lean: -3, cy: 142 }, eyes: 'dots', mouth: 'smile', prop: detected },
   { seed: 87, fill: P.mint, shape: { w: 0.96, h: 0.98, lean: 4, taper: 0.1, cx: 74, cy: 146 }, eyes: 'happy', mouth: 'grin', blush: true, prop: rover },
   { seed: 93, fill: P.peach, shape: { w: 0.88, h: 1.04, lean: -5, taper: 0.16, cx: 80, cy: 137 }, eyes: 'dots', mouth: 'smirk', prop: candles },
