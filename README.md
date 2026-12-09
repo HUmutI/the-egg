@@ -34,6 +34,21 @@ colours as you scroll, and the club clock in the nav runs from doors (10:30) int
 
 Everything respects `prefers-reduced-motion`.
 
+### The manifesto
+
+`manifesto/index.html` is a second page, served at `/manifesto/` (Vite builds it as a second
+input, `vite.config.ts`): why the club exists, where the idea came from (Sundai Club in Boston),
+how a Sunday differs from a hackathon, what the club holds to and where it is going. The home
+page's 2am interlude links to it.
+
+It wears the home page's own sheet: `src/styles/manifesto.css` imports `main.css` whole and adds
+only the page's parts (`.mf-*`), so the tokens, the nav's pills, the buttons and the numbered names
+cannot drift. The page runs no script: its nav has no club clock and rides away with the page, and
+its Apply buttons go to the home page's Join section, which carries this Sunday's own link. The
+cover is a photo of everyone at a Sunday (`public/photos/`, in three widths), dimmed with the
+night's plum, the title at its foot. To change the picture, export the new one at 800, 1200 and
+1600 wide (AVIF, WebP, one JPEG) and update the `<picture>`, its preload and the caption together.
+
 ### Eggs and the brand mark
 
 The plate's figures and the day's scenes are drawn in the house riso style

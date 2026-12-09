@@ -1,0 +1,295 @@
+/* ──────────────────────────────────────────────────────────────
+   THE MANIFESTO (/manifesto/): why the club exists, on a page of its own.
+
+   It wears the site's own sheet (the tokens, the type, the nav's pills, the
+   buttons, the numbered names over a hairline), imported whole so nothing here
+   can drift from the home page, and adds only its own parts below. The page
+   runs no script: the nav rides away with the page instead of following it,
+   and nothing waits on a scroll to appear.
+   ────────────────────────────────────────────────────────────── */
+
+@import './main.css';
+
+/* ── the nav: no club clock here (nothing drives it), so the name and the links take the two ends ── */
+.nav.nav--page {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+}
+/* a phone's Instagram glyph stands outside any pill: over the cover's photo it is drawn in cream */
+@media (max-width: 860px) {
+  .nav--page .nav__ig {
+    color: var(--cream);
+  }
+}
+
+/* ── the cover: everyone at the last Sunday, dimmed to the night's plum. The title stands at the
+   foot, over the crowd, where the dimming is deepest; the lit screen behind them (the club's egg)
+   keeps the middle of the picture to itself ── */
+.mf-hero {
+  --focus: var(--yolk);
+  display: grid;
+  place-items: end center;
+  min-height: min(92vh, 820px);
+  min-height: min(92svh, 820px);
+  padding: calc(var(--nav-top) + 40px) var(--gut) 72px;
+  background: var(--night);
+  color: var(--cream);
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mf-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.mf-hero__photo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  /* a wide screen shows a band of the picture: keep the faces and the egg on the screen in it */
+  object-position: 50% 62%;
+}
+.mf-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    rgba(34, 22, 36, 0.58) 0%,
+    rgba(34, 22, 36, 0.36) 34%,
+    rgba(34, 22, 36, 0.74) 66%,
+    rgba(34, 22, 36, 0.9) 100%
+  );
+}
+.mf-hero__kicker {
+  color: rgba(253, 248, 239, 0.82);
+}
+.mf-hero__title {
+  margin-top: clamp(14px, 1.8vw, 24px);
+  font-size: clamp(56px, 9.4vw, 144px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+.mf-hero__title em {
+  color: var(--yolk);
+}
+/* the home page's strapline, in the same italic */
+.mf-hero__strap {
+  margin-top: clamp(12px, 1.4vw, 20px);
+  font-family: var(--f-display);
+  font-style: italic;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: rgba(253, 248, 239, 0.9);
+}
+/* which Sunday the picture is */
+.mf-hero__cap {
+  position: absolute;
+  inset: auto var(--gut) 22px;
+  font-size: 11px;
+  color: rgba(253, 248, 239, 0.74);
+}
+
+/* ── the pages inside: set like the home page's spread (a hairline, the numbered name, ranged left) ── */
+.mf {
+  /* tomato on butter, a hair deeper, as the home page's butter sections have it */
+  --tomato: #d63c24;
+}
+.mf-sec {
+  padding-top: var(--sec-y-tight);
+  padding-bottom: 0;
+}
+/* a wide screen sets the heading beside what it heads; anything narrower stacks them */
+.mf-sec__body {
+  display: grid;
+  gap: clamp(22px, 3vw, 44px);
+}
+@media (min-width: 900px) {
+  .mf-sec__body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(40px, 6vw, 110px);
+    align-items: start;
+  }
+}
+.mf-h {
+  font-size: clamp(38px, 4.8vw, 80px);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.mf-h em {
+  color: var(--tomato);
+}
+.mf-prose {
+  max-width: 36em;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.mf-prose p + p {
+  margin-top: 1em;
+}
+.mf-prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.mf-prose a:hover {
+  text-decoration-color: var(--tomato);
+}
+/* the one line a section comes down to, in the display face */
+.mf-prose .mf-punch {
+  margin-top: 0.9em;
+  font-family: var(--f-display);
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 440;
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+/* ── not a hackathon: two columns on one sheet of cream paper, ruled like the plate of regulars ── */
+.mf-vs {
+  width: 100%;
+  border: 1px solid var(--ink);
+  border-collapse: collapse;
+  background: var(--cream);
+  text-align: left;
+}
+.mf-vs th,
+.mf-vs td {
+  width: 50%;
+  padding: clamp(12px, 1.3vw, 18px) clamp(12px, 1.6vw, 22px);
+  border-top: 1px solid var(--ink-3);
+  vertical-align: top;
+}
+.mf-vs th + th,
+.mf-vs td + td {
+  border-left: 1px solid var(--ink-3);
+}
+.mf-vs thead th {
+  border-top: 0;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mf-vs thead th:first-child {
+  color: var(--ink-2);
+}
+/* theirs is said quietly, ours in the display face */
+.mf-vs td:first-child {
+  color: var(--ink-2);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.35;
+}
+.mf-vs td + td {
+  font-family: var(--f-display);
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 460;
+  font-size: clamp(18px, 1.7vw, 26px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ── what we believe: a numbered list, each number in the egg the section names wear ── */
+.mf-beliefs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: belief;
+  border-top: 1px solid var(--ink-3);
+}
+.mf-beliefs li {
+  counter-increment: belief;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: clamp(12px, 1.4vw, 20px);
+  align-items: start;
+  padding: clamp(14px, 1.5vw, 20px) 0;
+  border-bottom: 1px solid var(--ink-3);
+  font-family: var(--f-display);
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  font-weight: 460;
+  font-size: clamp(21px, 2vw, 30px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.mf-beliefs li::before {
+  content: counter(belief);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  /* sits on the first line's middle, whatever the line's size */
+  margin-top: calc((1.14em - 30px) / 2);
+  border: 1.5px solid currentColor;
+  border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+  color: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+/* ── the way out: a couplet, centred like the home page's interludes, and two buttons ── */
+.mf-end {
+  padding-top: var(--sec-y);
+  padding-bottom: var(--sec-y);
+  text-align: center;
+}
+.mf-end__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(24px, 2.6vw, 36px);
+}
+.mf-end__ctas .btn {
+  max-width: 100%;
+}
+/* a cream button on butter paper needs its ink edge */
+.mf-end__ctas .btn--cream {
+  border-color: var(--ink);
+}
+
+.mf-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 0 var(--gut);
+  padding: 18px 0 calc(22px + var(--safe-b));
+  border-top: 1px solid var(--ink);
+  color: var(--ink-2);
+}
+.mf-foot a {
+  text-decoration: none;
+}
+.mf-foot a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .mf-hero {
+    padding-bottom: 64px;
+  }
+  .mf-hero__cap {
+    font-size: 10px;
+  }
+}

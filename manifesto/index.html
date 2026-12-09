@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Why the egg · The Egg Club</title>
+    <meta
+      name="description"
+      content="Why The Egg Club exists: a free Sunday build club in Ankara, and not a hackathon. No prizes, no judges. People from different fields make something together and show it."
+    />
+    <link rel="canonical" href="https://the-egg.club/manifesto/" />
+    <meta name="theme-color" content="#221624" />
+
+    <!-- Critical path: the cover photo, then the CSS (the fonts are ours, declared in it).
+         Mirrors the cover <picture>'s AVIF <source>: change them together. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="/photos/sunday-003-800.avif 800w, /photos/sunday-003-1200.avif 1200w, /photos/sunday-003-1600.avif 1600w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+    <!-- the site's own sheet, imported whole, plus this page's parts (src/styles/manifesto.css) -->
+    <link rel="stylesheet" href="/src/styles/manifesto.css" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Egg Club" />
+
+    <!-- Link previews: the club's own banner. -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="The Egg Club" />
+    <meta property="og:url" content="https://the-egg.club/manifesto/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Why the egg · The Egg Club" />
+    <meta property="og:description" content="A Sunday club for people who make things, and why it isn’t a hackathon." />
+    <meta property="og:image" content="https://the-egg.club/og/the-egg-club-og-banner.jpg" />
+    <meta property="og:image:secure_url" content="https://the-egg.club/og/the-egg-club-og-banner.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="“the egg club” in large serif letters under a golden egg cracked open, with people tumbling out holding laptops, books, pizza and a disco ball."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Why the egg · The Egg Club" />
+    <meta name="twitter:description" content="A Sunday club for people who make things, and why it isn’t a hackathon." />
+    <meta name="twitter:image" content="https://the-egg.club/og/the-egg-club-og-banner.jpg" />
+  </head>
+  <body>
+    <a class="skip" href="#why">Skip to content</a>
+
+    <!-- The home page's nav without the club clock (no script runs here to drive it); the section
+         links go back to the home page. -->
+    <header class="nav nav--page" id="nav">
+      <a class="nav__logo" href="/" aria-label="The Egg Club, home">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="navMark"><path d="M32 4.5C44.5 4.5 55 23 55 38c0 13.5-10 21.5-23 21.5S9 51.5 9 38C9 23 19.5 4.5 32 4.5Z"/></clipPath><path d="M32 4.5C44.5 4.5 55 23 55 38c0 13.5-10 21.5-23 21.5S9 51.5 9 38C9 23 19.5 4.5 32 4.5Z" fill="#d39100"/><g clip-path="url(#navMark)"><path d="M32 4.5C44.5 4.5 55 23 55 38c0 13.5-10 21.5-23 21.5S9 51.5 9 38C9 23 19.5 4.5 32 4.5Z" fill="#f4b52a" transform="translate(-5 -4)"/><ellipse cx="20.5" cy="20" rx="3.6" ry="6.6" transform="rotate(30 20.5 20)" fill="#fdf3d7"/></g><path d="M32 4.5C44.5 4.5 55 23 55 38c0 13.5-10 21.5-23 21.5S9 51.5 9 38C9 23 19.5 4.5 32 4.5Z" fill="none" stroke="#1f1722" stroke-width="4.2" stroke-linejoin="round"/><g class="mark__eyes"><ellipse cx="24" cy="36" rx="4" ry="5" fill="#1f1722"/><ellipse cx="40" cy="36" rx="4" ry="5" fill="#1f1722"/></g></svg>
+        <span>the egg club</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="/#day">The day</a>
+        <a href="/#who">Who comes</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#team">Team</a>
+        <a href="https://www.instagram.com/theegg.club/" class="nav__ig" target="_blank" rel="noopener" aria-label="The Egg Club on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" class="nav__ig-dot" /></svg></a>
+        <a href="https://app.the-egg.club/sign-in" class="btn btn--cream btn--sm nav__app" target="_blank" rel="noopener" aria-label="Open the app and sign in"><span>APP</span></a>
+        <!-- the home page's Join section carries this Sunday's own Apply link (src/next.ts) -->
+        <a href="/#join" class="btn btn--ink btn--sm"><span>Apply</span></a>
+      </nav>
+    </header>
+
+    <main class="mf">
+      <!-- ───────────── THE COVER: everyone at the last Sunday, dimmed, the title over it ───────────── -->
+      <section class="mf-hero" aria-labelledby="mfTitle">
+        <picture class="mf-hero__photo">
+          <source
+            type="image/avif"
+            srcset="/photos/sunday-003-800.avif 800w, /photos/sunday-003-1200.avif 1200w, /photos/sunday-003-1600.avif 1600w"
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcset="/photos/sunday-003-800.webp 800w, /photos/sunday-003-1200.webp 1200w, /photos/sunday-003-1600.webp 1600w"
+            sizes="100vw"
+          />
+          <img
+            src="/photos/sunday-003-1200.jpg"
+            width="1600"
+            height="1200"
+            alt="Everyone at The Egg #003: some fifty people standing and sitting together in front of a screen showing the club’s cracked golden egg."
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div>
+          <p class="mf-hero__kicker mono">The Egg Club · Manifesto</p>
+          <h1 id="mfTitle" class="mf-hero__title">Why <em>the egg.</em></h1>
+          <p class="mf-hero__strap">a Sunday club for people who make things</p>
+        </div>
+        <p class="mf-hero__cap mono">The Egg #003 · coZone, Ankara · 6 December 2026</p>
+      </section>
+
+      <!-- The sections are set like the home page's spread: an ink hairline, the numbered name under it,
+           then the heading beside what it heads (stacked on anything narrower than 900px). -->
+      <section class="mf-sec" id="why" aria-labelledby="whyTitle">
+        <p class="label label--rule mono"><span>01</span> <span class="label__txt">Why</span></p>
+        <div class="mf-sec__body">
+          <h2 id="whyTitle" class="mf-h">Ankara has almost six million people. Somehow you’re still building alone at <em>2am.</em></h2>
+          <div class="mf-prose">
+            <p>The city is full of engineers, designers, researchers, founders, artists, musicians and hardware tinkerers, and of people who are none of those and just want to make something.</p>
+            <p>Most of them have never been in the same room.</p>
+            <p class="mf-punch">The Egg Club is <mark class="hl hl--yolk">that room.</mark></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mf-sec" id="story" aria-labelledby="storyTitle">
+        <p class="label label--rule mono"><span>02</span> <span class="label__txt">Where it came from</span></p>
+        <div class="mf-sec__body">
+          <h2 id="storyTitle" class="mf-h">We found the idea <em>in Boston.</em></h2>
+          <div class="mf-prose">
+            <p>During an internship there we spent our Sundays at <a href="https://sundai.club" target="_blank" rel="noopener">Sundai Club</a>, where a room of strangers ships something new every week. No prizes, nobody judging. People build, then they show.</p>
+            <p>When the internship ended we came back to Ankara and looked for the same thing. It didn’t exist. So on 8 November 2026 we held the first Sunday ourselves.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mf-sec" id="not-a-hackathon" aria-labelledby="vsTitle">
+        <p class="label label--rule mono"><span>03</span> <span class="label__txt">Not a hackathon</span></p>
+        <div class="mf-sec__body">
+          <h2 id="vsTitle" class="mf-h">No prizes. No judges. <em>No winners.</em></h2>
+          <table class="mf-vs">
+            <thead>
+              <tr>
+                <th scope="col">A hackathon</th>
+                <th scope="col">The Egg Club</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>You compete</td>
+                <td>You build together</td>
+              </tr>
+              <tr>
+                <td>Judges and prizes</td>
+                <td>Neither</td>
+              </tr>
+              <tr>
+                <td>Once, 48 hours, no sleep</td>
+                <td>Every other Sunday, 10:30 to 18:30</td>
+              </tr>
+              <tr>
+                <td>You pitch to win</td>
+                <td>You demo to show</td>
+              </tr>
+              <tr>
+                <td>Ends with winners</td>
+                <td>Ends with everyone stacking the chairs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mf-sec" id="beliefs" aria-labelledby="beliefsTitle">
+        <p class="label label--rule mono"><span>04</span> <span class="label__txt">What we believe</span></p>
+        <div class="mf-sec__body">
+          <h2 id="beliefsTitle" class="mf-h">Seven things <em>we hold to.</em></h2>
+          <ol class="mf-beliefs">
+            <li>Making beats talking about making.</li>
+            <li>You don’t need an idea, a team or permission. You need a Sunday.</li>
+            <li>The best teams are people who would never have met otherwise.</li>
+            <li>If it’s your first Sunday, you build.</li>
+            <li>Working is encouraged. Ambitious and broken also counts.</li>
+            <li>We set the room up together and we pack it up together.</li>
+            <li>It stays free.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="mf-sec" id="next" aria-labelledby="nextTitle">
+        <p class="label label--rule mono"><span>05</span> <span class="label__txt">Where it’s going</span></p>
+        <div class="mf-sec__body">
+          <h2 id="nextTitle" class="mf-h">Builders first. <em>Companies follow.</em></h2>
+          <div class="mf-prose">
+            <p>The Egg is a community before it is anything else. But put serious people from different fields in one room every two weeks, and things start that don’t end on Sunday evening.</p>
+            <p>We expect real companies to come out of this room, and we want Ankara to be a city where they can stay and grow.</p>
+            <p>The Sunday itself won’t change: come, make something, show it.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── THE WAY OUT: the Join section's own line, and back to the home page ───────────── -->
+      <section class="mf-end" aria-labelledby="endTitle">
+        <h2 id="endTitle" class="interlude__line"><span>Bring a laptop.</span> <span><em>Leave with a thing.</em></span></h2>
+        <div class="mf-end__ctas">
+          <a class="btn btn--ink" href="/#join"><span>Apply for a seat →</span></a>
+          <a class="btn btn--cream" href="/"><span>Back to the club</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mf-foot mono">
+      <span>The Egg Club · every other Sunday · Ankara</span>
+      <a href="mailto:theeggclubb@gmail.com">theeggclubb@gmail.com</a>
+    </footer>
+  </body>
+</html>

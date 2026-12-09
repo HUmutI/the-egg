@@ -1240,6 +1240,20 @@ h2 {
     font-size: clamp(29px, 8.4vw, 40px);
   }
 }
+/* the 2am line's way on: the long answer is the manifesto, a page of its own (/manifesto/) */
+.why__more {
+  margin-top: clamp(18px, 2vw, 28px);
+  font-size: clamp(15px, 1.4vw, 18px);
+}
+.why__more a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.why__more a:hover {
+  text-decoration-color: var(--tomato);
+}
 
 /* ── WHAT ────────────────────────────────────────────────────── */
 

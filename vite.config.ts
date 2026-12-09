@@ -55,6 +55,8 @@ function inlineCss(): Plugin {
 export default defineConfig({
   plugins: [tidyHtml(), inlineCss()],
   build: {
+    // Two pages: the home page and the manifesto (manifesto/index.html, served at /manifesto/).
+    rollupOptions: { input: ['index.html', 'manifesto/index.html'] },
     // Small files are inlined into whatever imports them; a font inlined into the stylesheet
     // would be downloaded with it, before first paint, whether the page uses it or not (the
     // arcade's Silkscreen is under 4 KB). Fonts stay files, fetched only when used.
