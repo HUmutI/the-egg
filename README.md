@@ -38,8 +38,8 @@ Everything respects `prefers-reduced-motion`.
 
 `manifesto/index.html` is a second page, served at `/manifesto/` (Vite builds it as a second
 input, `vite.config.ts`): why the club exists, where the idea came from (Sundai Club in Boston),
-how a Sunday differs from a hackathon, what the club holds to and where it is going. The home
-page's 2am interlude links to it.
+how a Sunday differs from a hackathon, what the club holds to and where it is going. The nav's
+first link and the home page's 2am interlude go to it.
 
 It wears the home page's own sheet: `src/styles/manifesto.css` imports `main.css` whole and adds
 only the page's parts (`.mf-*`), so the tokens, the nav's pills, the buttons and the numbered names

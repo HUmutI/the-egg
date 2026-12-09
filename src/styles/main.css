@@ -517,8 +517,9 @@ body.is-night .nav::before {
     padding: 8px 8px;
   }
 }
-/* the narrowest laptops: the mark stands for the name, as on a phone, so the links keep their room */
-@media (min-width: 861px) and (max-width: 999px) {
+/* the narrowest laptops: the mark stands for the name, as on a phone, so the links keep their room
+   (five links since the manifesto got one: the name comes back at 1050px, where all three pills fit) */
+@media (min-width: 861px) and (max-width: 1049px) {
   .nav__logo span {
     display: none;
   }
@@ -526,6 +527,12 @@ body.is-night .nav::before {
     justify-content: center;
     width: 46px;
     padding: 0;
+  }
+}
+/* and just above a phone's width the clock says its hour without the caption, or the links would clip it */
+@media (min-width: 861px) and (max-width: 909px) {
+  .clock__label {
+    display: none;
   }
 }
 .nav__links a:not(.btn):hover {
