@@ -30,9 +30,11 @@
   --focus: var(--yolk);
   display: grid;
   place-items: end center;
-  min-height: min(92vh, 820px);
-  min-height: min(92svh, 820px);
-  padding: calc(var(--nav-top) + 40px) var(--gut) 72px;
+  /* the whole first screen, so no strip of the next page shows under the picture; the note at
+     its foot says there is more */
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--nav-top) + 40px) var(--gut) 60px;
   background: var(--night);
   color: var(--cream);
   text-align: center;
@@ -88,12 +90,34 @@
   letter-spacing: -0.01em;
   color: rgba(253, 248, 239, 0.9);
 }
-/* which Sunday the picture is */
+/* the way down: "keep scrolling" in the hand and the footer's bobbing arrow, a link to the first section */
+.mf-hero__down {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(20px, 3.4vh, 40px);
+  text-decoration: none;
+}
+.mf-hero__down .hand {
+  font-size: clamp(24px, 2.2vw, 32px);
+  color: var(--yolk);
+  transition: color 0.25s;
+}
+.mf-hero__down:hover .hand,
+.mf-hero__down:focus-visible .hand {
+  color: var(--cream);
+}
+.mf-hero__down .foot__arrow {
+  width: clamp(18px, 1.6vw, 24px);
+}
+/* which Sunday the picture is: in the corner on a wide screen, so the arrow has the middle to itself */
 .mf-hero__cap {
   position: absolute;
   inset: auto var(--gut) 22px;
   font-size: 11px;
   color: rgba(253, 248, 239, 0.74);
+  text-align: left;
 }
 
 /* ── the pages inside: set like the home page's spread (a hairline, the numbered name, ranged left) ── */
@@ -288,9 +312,11 @@
 
 @media (max-width: 600px) {
   .mf-hero {
-    padding-bottom: 64px;
+    padding-bottom: 56px;
   }
   .mf-hero__cap {
+    inset-block-end: 16px;
     font-size: 10px;
+    text-align: center;
   }
 }
