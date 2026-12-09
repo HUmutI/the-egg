@@ -43,8 +43,11 @@ first link and the home page's 2am interlude go to it.
 
 It wears the home page's own sheet: `src/styles/manifesto.css` imports `main.css` whole and adds
 only the page's parts (`.mf-*`), so the tokens, the nav's pills, the buttons and the numbered names
-cannot drift. The page runs no script: its nav has no club clock and rides away with the page, and
-its Apply buttons go to the home page's Join section, which carries this Sunday's own link. The
+cannot drift. Its nav has no club clock and rides away with the page. Its Apply buttons go to Luma
+like the home page's: they carry the last known page, and the page's one script
+(`src/manifesto.ts`, which calls `initNextSunday()`) points them at this Sunday's own. Since both
+pages use it, `src/next.ts` builds as a small chunk of its own (~2.5 KB gzip), preloaded beside each
+page's entry. The
 cover is a photo of everyone at a Sunday (`public/photos/`, in three widths), dimmed with the
 night's plum, the title at its foot. To change the picture, export the new one at 800, 1200 and
 1600 wide (AVIF, WebP, one JPEG) and update the `<picture>`, its preload and the caption together.

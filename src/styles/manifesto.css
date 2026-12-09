@@ -3,9 +3,10 @@
 
    It wears the site's own sheet (the tokens, the type, the nav's pills, the
    buttons, the numbered names over a hairline), imported whole so nothing here
-   can drift from the home page, and adds only its own parts below. The page
-   runs no script: the nav rides away with the page instead of following it,
-   and nothing waits on a scroll to appear.
+   can drift from the home page, and adds only its own parts below. Nothing
+   on the page needs script: the nav rides away with the page instead of
+   following it, and nothing waits on a scroll to appear. (Its one script,
+   src/manifesto.ts, only keeps the Apply buttons on this Sunday's Luma page.)
    ────────────────────────────────────────────────────────────── */
 
 @import './main.css';

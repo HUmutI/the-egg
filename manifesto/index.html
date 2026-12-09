@@ -11,6 +11,8 @@
     <link rel="canonical" href="https://the-egg.club/manifesto/" />
     <meta name="theme-color" content="#221624" />
 
+    <!-- this Sunday's Apply link comes from the app (a CORS fetch, hence crossorigin) -->
+    <link rel="preconnect" href="https://app.the-egg.club" crossorigin />
     <!-- Critical path: the cover photo, then the CSS (the fonts are ours, declared in it).
          Mirrors the cover <picture>'s AVIF <source>: change them together. -->
     <link
@@ -54,8 +56,8 @@
   <body>
     <a class="skip" href="#why">Skip to content</a>
 
-    <!-- The home page's nav without the club clock (no script runs here to drive it); the section
-         links go back to the home page. -->
+    <!-- The home page's nav without the club clock (nothing here drives it); the section links go
+         back to the home page. -->
     <header class="nav nav--page" id="nav">
       <a class="nav__logo" href="/" aria-label="The Egg Club, home">
         <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="navMark"><path d="M32 4.5C44.5 4.5 55 23 55 38c0 13.5-10 21.5-23 21.5S9 51.5 9 38C9 23 19.5 4.5 32 4.5Z"/></clipPath><path d="M32 4.5C44.5 4.5 55 23 55 38c0 13.5-10 21.5-23 21.5S9 51.5 9 38C9 23 19.5 4.5 32 4.5Z" fill="#d39100"/><g clip-path="url(#navMark)"><path d="M32 4.5C44.5 4.5 55 23 55 38c0 13.5-10 21.5-23 21.5S9 51.5 9 38C9 23 19.5 4.5 32 4.5Z" fill="#f4b52a" transform="translate(-5 -4)"/><ellipse cx="20.5" cy="20" rx="3.6" ry="6.6" transform="rotate(30 20.5 20)" fill="#fdf3d7"/></g><path d="M32 4.5C44.5 4.5 55 23 55 38c0 13.5-10 21.5-23 21.5S9 51.5 9 38C9 23 19.5 4.5 32 4.5Z" fill="none" stroke="#1f1722" stroke-width="4.2" stroke-linejoin="round"/><g class="mark__eyes"><ellipse cx="24" cy="36" rx="4" ry="5" fill="#1f1722"/><ellipse cx="40" cy="36" rx="4" ry="5" fill="#1f1722"/></g></svg>
@@ -70,8 +72,9 @@
         <a href="/#team">Team</a>
         <a href="https://www.instagram.com/theegg.club/" class="nav__ig" target="_blank" rel="noopener" aria-label="The Egg Club on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" class="nav__ig-dot" /></svg></a>
         <a href="https://app.the-egg.club/sign-in" class="btn btn--cream btn--sm nav__app" target="_blank" rel="noopener" aria-label="Open the app and sign in"><span>APP</span></a>
-        <!-- the home page's Join section carries this Sunday's own Apply link (src/next.ts) -->
-        <a href="/#join" class="btn btn--ink btn--sm"><span>Apply</span></a>
+        <!-- Apply goes to Luma, as on the home page: the last known page here, this Sunday's own once
+             the app has answered (src/manifesto.ts) -->
+        <a href="https://luma.com/se1ir9sh" class="btn btn--ink btn--sm" target="_blank" rel="noopener"><span>Apply</span></a>
       </nav>
     </header>
 
@@ -205,7 +208,7 @@
       <section class="mf-end" aria-labelledby="endTitle">
         <h2 id="endTitle" class="interlude__line"><span>Bring a laptop.</span> <span><em>Leave with a thing.</em></span></h2>
         <div class="mf-end__ctas">
-          <a class="btn btn--ink" href="/#join"><span>Apply for a seat →</span></a>
+          <a class="btn btn--ink" href="https://luma.com/se1ir9sh" target="_blank" rel="noopener"><span>Apply for a seat →</span></a>
           <a class="btn btn--cream" href="/"><span>Back to the club</span></a>
         </div>
       </section>
@@ -215,5 +218,6 @@
       <span>The Egg Club · every other Sunday · Ankara</span>
       <a href="mailto:theeggclubb@gmail.com">theeggclubb@gmail.com</a>
     </footer>
+    <script type="module" src="/src/manifesto.ts"></script>
   </body>
 </html>
