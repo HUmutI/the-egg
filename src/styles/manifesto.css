@@ -76,9 +76,10 @@
 .mf-hero__title em {
   color: var(--yolk);
 }
-/* the home page's strapline, in the same italic */
+/* the home page's strapline, in the same italic; it stands clear of the title's descenders
+   (the y and the two g's hang below the title's tight line box) */
 .mf-hero__strap {
-  margin-top: clamp(12px, 1.4vw, 20px);
+  margin-top: clamp(24px, 2.9vw, 44px);
   font-family: var(--f-display);
   font-style: italic;
   font-variation-settings: 'SOFT' 100, 'WONK' 1;
