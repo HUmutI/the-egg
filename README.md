@@ -185,7 +185,7 @@ day, Night Shift) still carry Turkish lines keyed on it.
 
 ### Night Shift (the hidden game)
 
-A pixel-art loft in Kızılay at 16:30, drawn procedurally at 320×192 (no image
+A pixel-art loft in Kızılay at 15:00, drawn procedurally at 320×192 (no image
 assets). Eight builders need pizza before the 17:30 pitches: grab a slice from
 the counter, walk it over, and each fed team "hatches" its project (the same
 ideas as the carton). Arrows/WASD or tap to walk, E/space or the yellow button

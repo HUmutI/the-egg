@@ -275,7 +275,7 @@ function incubate() {
     ${mono(704, 562, tr ? '≈ 6 sa' : '≈ 6 h', I, 'text-anchor="end" fill-opacity=".72"')}`
 }
 
-/** 16:30 Pizza: box one of twelve, and the pineapple question, still open, up in the air. */
+/** 15:00 Pizza: box one of twelve, and the pineapple question, still open, up in the air. */
 function pizza() {
   const [cx, cy, rx, ry] = [542, 543, 116, 46]
   const slices = [0, 1, 2, 3, 4, 5, 6, 7]

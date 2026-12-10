@@ -4,7 +4,7 @@ import { lang } from './i18n'
 /**
  * NIGHT SHIFT — the hidden game behind the footer.
  *
- * A tiny top-down pixel loft in Kızılay, 16:30. Eight builders are racing to
+ * A tiny top-down pixel loft in Kızılay, 15:00. Eight builders are racing to
  * pitch at 17:30 and nobody has eaten. Grab slices from the pizza counter,
  * walk them over, and every team you feed hatches its project. Talk to
  * everyone; there's a golden egg hidden somewhere.
@@ -792,8 +792,8 @@ export function createNightShift(opts: {
     state = 'play'
     hint.innerHTML =
       (lang === 'tr'
-        ? 'Saat 16:30. Sunumlar 17:30’da. Pizza tezgahta — <b>8 kişinin hepsini doyur</b>.'
-        : 'It’s 16:30. Pitches at 17:30. Pizza’s on the counter — <b>feed all 8 builders</b>.') +
+        ? 'Saat 15:00. Sunumlar 17:30’da. Pizza tezgahta — <b>8 kişinin hepsini doyur</b>.'
+        : 'It’s 15:00. Pitches at 17:30. Pizza’s on the counter — <b>feed all 8 builders</b>.') +
       // no keyboard on a phone: say how to move before anyone has to guess
       (touch
         ? lang === 'tr'
